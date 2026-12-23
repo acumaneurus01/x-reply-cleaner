@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "X 灌水回复筛查",
+  "version": "1.2.7",
+  "description": "筛查自己在 X 上发布的疑似灌水回复：支持日期直达、曝光/回复率/互动率与图片/GIF/视频/引用筛选、汇总清单与一键勾选；提供「一步到确认框」和「慢速删已勾选（随机间隔、单批上限、可随时停止）」两种人工可控删除模式。",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "X 灌水回复筛查",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "rules.js",
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
